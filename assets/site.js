@@ -1,11 +1,16 @@
 "use strict";
 
+const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
 const menuToggle = document.querySelector("#menu-toggle");
 const siteNav = document.querySelector("#site-nav");
 
 function setMenu(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.textContent = open ? "닫기" : "메뉴";
+  if (isEnglish) {
+    menuToggle.textContent = open ? "Close" : "Menu";
+  } else {
+    menuToggle.textContent = open ? "닫기" : "메뉴";
+  }
   siteNav.toggleAttribute("data-open", open);
 }
 
@@ -21,7 +26,20 @@ document.addEventListener("keydown", (event) => {
   setMenu(false);
   menuToggle.focus();
 });
-window.matchMedia("(max-width: 48rem)").addEventListener("change", () => setMenu(false));
+window.matchMedia("(max-width: 54rem)").addEventListener("change", () => setMenu(false));
+
+document.querySelectorAll("[data-lang-switch]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const targetLang = link.dataset.langSwitch;
+    try {
+      localStorage.setItem("kormusicking_lang", targetLang);
+    } catch {}
+    if (location.protocol === "file:") {
+      event.preventDefault();
+      location.href = targetLang === "en" ? "en/index.html" : "../index.html";
+    }
+  });
+});
 
 const filters = document.querySelector(".filters");
 const filterButtons = [...filters.querySelectorAll("[data-filter]")];
@@ -55,16 +73,23 @@ function fallbackCopy(text) {
 }
 
 if (copyEmail && emailAddress && copyStatus) {
+  const successMsg = isEnglish
+    ? "Email address copied to clipboard."
+    : "이메일 주소를 복사했습니다.";
+  const failMsg = isEnglish
+    ? "Automatic copy unavailable. Please select and copy the email address above."
+    : "자동 복사를 사용할 수 없습니다. 아래 이메일 주소를 선택해 복사해 주세요.";
+
   copyEmail.addEventListener("click", async () => {
     const address = emailAddress.textContent.trim();
     try {
       await navigator.clipboard.writeText(address);
-      copyStatus.textContent = "이메일 주소를 복사했습니다.";
+      copyStatus.textContent = successMsg;
     } catch {
       if (fallbackCopy(address)) {
-        copyStatus.textContent = "이메일 주소를 복사했습니다.";
+        copyStatus.textContent = successMsg;
       } else {
-        copyStatus.textContent = "자동 복사를 사용할 수 없습니다. 아래 이메일 주소를 선택해 복사해 주세요.";
+        copyStatus.textContent = failMsg;
       }
     }
   });

@@ -6,8 +6,13 @@
   <meta name="theme-color" content="#faf7f2">
   <title>김상욱 Kim Sanguk | 작곡가 · 지휘자</title>
   <meta name="description" content="작곡가이자 지휘자인 김상욱의 포트폴리오. 국악관현악과 실내악 작품, 지휘 실황, 공연기획 및 협업 안내.">
+  <link rel="canonical" href="https://kormusicking.github.io/">
+  <link rel="alternate" hreflang="ko" href="https://kormusicking.github.io/">
+  <link rel="alternate" hreflang="en" href="https://kormusicking.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kormusicking.github.io/en/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://kormusicking.github.io/">
   <meta property="og:title" content="김상욱 Kim Sanguk | 작곡가 · 지휘자">
   <meta property="og:description" content="작곡가·지휘자 김상욱의 작품, 지휘 실황, 공연기획. 전남광주통합특별시립국악관현악단 악장.">
@@ -17,6 +22,45 @@
   <meta property="og:image:alt" content="공연에서 지휘하는 김상욱">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://kormusicking.github.io/assets/share.jpg">
+  <script>
+    (function () {
+      if (location.protocol !== "http:" && location.protocol !== "https:") return;
+      var storageKey = "kormusicking_lang";
+      var params = new URLSearchParams(location.search);
+      var forced = params.get("lang");
+      if (forced === "ko" || forced === "en") {
+        try { localStorage.setItem(storageKey, forced); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(storageKey); } catch (e) {}
+      if (saved === "ko") return;
+      if (saved === "en") {
+        location.replace("en/");
+        return;
+      }
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      var isKoreanLang = langs.some(function (l) { return /^ko/i.test(l); });
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var isKoreaTz = (tz === "Asia/Seoul");
+      if (!isKoreanLang || (tz && !isKoreaTz)) {
+        location.replace("en/");
+        return;
+      }
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 1200) : null;
+      fetch("https://ipapi.co/country/", controller ? { signal: controller.signal, cache: "force-cache" } : { cache: "force-cache" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (code) {
+          if (timer) clearTimeout(timer);
+          var cc = code.trim().toUpperCase();
+          if (/^[A-Z]{2}$/.test(cc) && cc !== "KR") {
+            location.replace("en/");
+          }
+        })
+        .catch(function () { if (timer) clearTimeout(timer); });
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Gowun+Batang:wght@400;700&display=swap">
@@ -29,7 +73,14 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a href="#top" class="brand">김상욱 <span lang="en">Kim Sanguk</span></a>
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>메뉴</button>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="언어 선택">
+          <span class="lang-current" aria-current="page">KR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="en/" data-lang-switch="en" lang="en" aria-label="English version">EN</a>
+        </div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>메뉴</button>
+      </div>
       <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
         <a href="#about">소개·경력</a>
         <a href="#composition">작곡</a>
@@ -189,32 +240,32 @@
               <div class="conducting-item">
                 <p class="meta">2026. 9. 11. · 광주예술의전당 소극장</p>
                 <h4>제150회 정기연주회 《바르도: 달빛축원》</h4>
-                <p>전남광주통합특별시립국악관현악단 지휘</p>
+                <p>전남광주통합특별시립국악관현악단</p>
               </div>
               <div class="conducting-item">
                 <p class="meta">2026. 5. 15. · 광주예술의전당 소극장</p>
                 <h4>제147회 정기연주회 《균형과 조화》</h4>
-                <p>광주시립국악관현악단 · 1부 지휘</p>
+                <p>광주시립국악관현악단 (1부)</p>
               </div>
               <div class="conducting-item">
                 <p class="meta">2025. 11. 14. · 시흥시청 늠내홀</p>
-                <h4>시흥시립전통예술단 창단 20주년 기념 정기공연 《스뭃, 스며든 스무해 피어날 스무살》</h4>
-                <p>시흥시립전통예술단 지휘</p>
+                <h4>창단 20주년 기념 정기공연 《스뭃, 스며든 스무해 피어날 스무살》</h4>
+                <p>시흥시립전통예술단</p>
               </div>
               <div class="conducting-item">
                 <p class="meta">2024. 6. 20. · 광주예술의전당 소극장</p>
                 <h4>제138회 정기연주회 《청소년 협연의 밤》</h4>
-                <p>광주시립국악관현악단 지휘</p>
+                <p>광주시립국악관현악단</p>
               </div>
               <div class="conducting-item">
                 <p class="meta">2023. 3. 12. · 국립국악원 우면당</p>
                 <h4>서울해금앙상블 《해금의 세계》</h4>
-                <p>서울해금앙상블 지휘</p>
+                <p>서울해금앙상블</p>
               </div>
               <div class="conducting-item">
                 <p class="meta">2021. 11. 7. · 국립국악원 예악당</p>
                 <h4>아시아琴교류회 제23회 정기연주회</h4>
-                <p>아시아琴교류회 지휘</p>
+                <p>아시아琴교류회</p>
               </div>
             </div>
           </div>

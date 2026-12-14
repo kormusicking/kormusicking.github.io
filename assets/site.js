@@ -1,0 +1,52 @@
+"use strict";
+
+const menuToggle = document.querySelector("#menu-toggle");
+const siteNav = document.querySelector("#site-nav");
+
+function setMenu(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "닫기" : "메뉴";
+  siteNav.toggleAttribute("data-open", open);
+}
+
+menuToggle.hidden = false;
+document.querySelector(".site-header").classList.add("has-mobile-menu");
+menuToggle.addEventListener("click", () => setMenu(!siteNav.hasAttribute("data-open")));
+siteNav.addEventListener("click", (event) => {
+  if (!event.target.closest("a") || !siteNav.hasAttribute("data-open")) return;
+  setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !siteNav.hasAttribute("data-open")) return;
+  setMenu(false);
+  menuToggle.focus();
+});
+window.matchMedia("(max-width: 48rem)").addEventListener("change", () => setMenu(false));
+
+const filters = document.querySelector(".filters");
+const filterButtons = [...filters.querySelectorAll("[data-filter]")];
+const workCards = document.querySelectorAll("#work-list [data-category]");
+filters.hidden = false;
+filters.addEventListener("click", (event) => {
+  const control = event.target.closest("[data-filter]");
+  if (!control) return;
+  const selected = control.dataset.filter;
+  filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button === control)));
+  workCards.forEach((card) => {
+    card.hidden = selected !== "all" && card.dataset.category !== selected;
+  });
+});
+
+const copyEmail = document.querySelector("#copy-email");
+const emailAddress = document.querySelector("#email-address");
+const copyStatus = document.querySelector("#copy-status");
+copyEmail.hidden = false;
+copyEmail.addEventListener("click", async () => {
+  const address = emailAddress.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(address);
+    copyStatus.textContent = "이메일 주소를 복사했습니다.";
+  } catch {
+    copyStatus.textContent = "자동 복사를 사용할 수 없습니다. 위 이메일 주소를 선택해 복사해 주세요.";
+  }
+});

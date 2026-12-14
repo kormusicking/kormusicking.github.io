@@ -40,13 +40,32 @@ filters.addEventListener("click", (event) => {
 const copyEmail = document.querySelector("#copy-email");
 const emailAddress = document.querySelector("#email-address");
 const copyStatus = document.querySelector("#copy-status");
-copyEmail.hidden = false;
-copyEmail.addEventListener("click", async () => {
-  const address = emailAddress.textContent.trim();
-  try {
-    await navigator.clipboard.writeText(address);
-    copyStatus.textContent = "이메일 주소를 복사했습니다.";
-  } catch {
-    copyStatus.textContent = "자동 복사를 사용할 수 없습니다. 위 이메일 주소를 선택해 복사해 주세요.";
-  }
-});
+
+function fallbackCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(area);
+  return ok;
+}
+
+if (copyEmail && emailAddress && copyStatus) {
+  copyEmail.addEventListener("click", async () => {
+    const address = emailAddress.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(address);
+      copyStatus.textContent = "이메일 주소를 복사했습니다.";
+    } catch {
+      if (fallbackCopy(address)) {
+        copyStatus.textContent = "이메일 주소를 복사했습니다.";
+      } else {
+        copyStatus.textContent = "자동 복사를 사용할 수 없습니다. 아래 이메일 주소를 선택해 복사해 주세요.";
+      }
+    }
+  });
+}

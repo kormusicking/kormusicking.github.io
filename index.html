@@ -38,27 +38,40 @@
         location.replace("en/");
         return;
       }
-      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
-      var isKoreanLang = langs.some(function (l) { return /^ko/i.test(l); });
+
       var tz = "";
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-      var isKoreaTz = (tz === "Asia/Seoul");
-      if (!isKoreanLang || (tz && !isKoreaTz)) {
+      var isKoreaTz = (tz === "Asia/Seoul" || tz === "ROK");
+
+      // If timezone is known and outside Korea, switch immediately to English
+      if (tz && !isKoreaTz) {
         location.replace("en/");
         return;
       }
+
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      var isKoreanLang = langs.some(function (l) { return /^ko(?:-|$)/i.test(l); });
+
+      // Check IP country for overseas travelers with Seoul timezone or browsers with masked timezone
       var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 1200) : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 1500) : null;
       fetch("https://ipapi.co/country/", controller ? { signal: controller.signal, cache: "force-cache" } : { cache: "force-cache" })
         .then(function (r) { return r.ok ? r.text() : ""; })
         .then(function (code) {
           if (timer) clearTimeout(timer);
           var cc = code.trim().toUpperCase();
-          if (/^[A-Z]{2}$/.test(cc) && cc !== "KR") {
+          if (/^[A-Z]{2}$/.test(cc)) {
+            if (cc !== "KR") location.replace("en/");
+          } else if (!tz && !isKoreanLang) {
             location.replace("en/");
           }
         })
-        .catch(function () { if (timer) clearTimeout(timer); });
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          if (!tz && !isKoreanLang) {
+            location.replace("en/");
+          }
+        });
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">

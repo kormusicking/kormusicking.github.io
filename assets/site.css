@@ -157,6 +157,7 @@ html[lang="en"] .hero-en { font: 600 1.35rem/1.4 var(--serif); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.3em;
   min-height: 2.85rem;
   padding: 0.4rem 0.95rem;
   text-decoration: none;
@@ -209,6 +210,7 @@ html[lang="en"] .hero-en { font: 600 1.35rem/1.4 var(--serif); }
   text-underline-offset: 0.25em;
 }
 .card .text-link { margin-top: auto; }
+.text-link:hover { color: var(--red); }
 
 .dark { background: var(--dark); color: var(--paper); }
 .dark .text-link, .dark .meta { color: #f2d9a9; }
@@ -290,6 +292,38 @@ html[lang="en"] .hero-en { font: 600 1.35rem/1.4 var(--serif); }
 .email-line { margin-top: 0.85rem; color: var(--muted); font-size: 0.93rem; }
 .email-line span { margin-left: 0.4rem; color: var(--ink); font-weight: 600; user-select: all; overflow-wrap: anywhere; }
 .copy-status { margin-top: 0.35rem; min-height: 1.5em; color: var(--green); font-size: 0.9rem; font-weight: 500; }
+.channel-links {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.channel-label {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.channel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.channel-list .text-link {
+  gap: 0.35em;
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+.channel-handle {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.92em;
+}
+.channel-list .text-link:hover .channel-handle {
+  color: inherit;
+}
 .site-footer { padding: 1.15rem 0; background: var(--wash); color: var(--muted); font-size: 0.88rem; }
 
 @media (max-width: 54rem) {

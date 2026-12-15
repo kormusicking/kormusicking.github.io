@@ -30,13 +30,9 @@ window.matchMedia("(max-width: 54rem)").addEventListener("change", () => setMenu
 
 document.querySelectorAll("[data-lang-switch]").forEach((link) => {
   link.addEventListener("click", (event) => {
-    const targetLang = link.dataset.langSwitch;
-    try {
-      localStorage.setItem("kormusicking_lang", targetLang);
-    } catch {}
     if (location.protocol === "file:") {
       event.preventDefault();
-      location.href = targetLang === "en" ? "en/index.html" : "../index.html";
+      location.href = link.dataset.langSwitch === "en" ? "en/index.html" : "../index.html";
     }
   });
 });
@@ -77,8 +73,8 @@ if (copyEmail && emailAddress && copyStatus) {
     ? "Email address copied to clipboard."
     : "이메일 주소를 복사했습니다.";
   const failMsg = isEnglish
-    ? "Automatic copy unavailable. Please select and copy the email address above."
-    : "자동 복사를 사용할 수 없습니다. 아래 이메일 주소를 선택해 복사해 주세요.";
+    ? "Automatic copy unavailable. Please select and copy the email address displayed above."
+    : "자동 복사를 사용할 수 없습니다. 위에 표시된 이메일 주소를 직접 선택해 복사해 주세요.";
 
   copyEmail.addEventListener("click", async () => {
     const address = emailAddress.textContent.trim();

@@ -283,7 +283,7 @@ html[lang="en"] .hero-en { font: 600 1.35rem/1.4 var(--serif); }
 .bio-list li { margin-bottom: 0.35rem; }
 .detail { display: block; color: var(--muted); font-size: 0.88rem; }
 
-.contact-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1.35rem; }
+.contact-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 2rem; margin: 0 0 1.45rem; }
 .contact-areas div { border-top: 1px solid var(--line); padding-top: 0.75rem; }
 .contact-areas dt { font-weight: 700; color: var(--green); }
 .contact-areas dd { margin: 0.25rem 0 0; color: var(--muted); }
